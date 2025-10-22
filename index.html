@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simple Calculator</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            font-family: sans-serif;
+            background-color: #f8f9fa;
+        }
+
+        .calculator {
+            width: 300px;
+            margin: 50px auto;
+            border: 1px solid #ced4da;
+            border-radius: 5px;
+            background-color: #fff;
+            padding: 20px;
+        }
+
+        #display {
+            width: 100%;
+            margin-bottom: 10px;
+            padding: 10px;
+            font-size: 24px;
+            text-align: right;
+            border: 1px solid #ced4da;
+            border-radius: 5px;
+            background-color: #f8f9fa;
+        }
+
+        .btn {
+            width: 50px;
+            height: 50px;
+            margin: 5px;
+            font-size: 18px;
+        }
+
+        .btn-operation {
+            background-color: #007bff;
+            color: white;
+        }
+
+        .btn-equals {
+            background-color: #28a745;
+            color: white;
+        }
+
+        .btn-clear {
+            background-color: #dc3545;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <div class="calculator">
+        <input type="text" id="display" class="form-control" value="0" readonly>
+        <div class="d-grid gap-2">
+            <div class="row">
+                <div class="col">
+                    <button type="button" id="btn-7" class="btn btn-light">7</button>
+                </div>
+                <div class="col">
+                    <button type="button" id="btn-8" class="btn btn-light">8</button>
+                </div>
+                <div class="col">
+                    <button type="button" id="btn-9" class="btn btn-light">9</button>
+                </div>
+                <div class="col">
+                    <button type="button" id="btn-divide" class="btn btn-operation">/</button>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col">
+                    <button type="button" id="btn-4" class="btn btn-light">4</button>
+                </div>
+                <div class="col">
+                    <button type="button" id="btn-5" class="btn btn-light">5</button>
+                </div>
+                <div class="col">
+                    <button type="button" id="btn-6" class="btn btn-light">6</button>
+                </div>
+                <div class="col">
+                    <button type="button" id="btn-multiply" class="btn btn-operation">*</button>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col">
+                    <button type="button" id="btn-1" class="btn btn-light">1</button>
+                </div>
+                <div class="col">
+                    <button type="button" id="btn-2" class="btn btn-light">2</button>
+                </div>
+                <div class="col">
+                    <button type="button" id="btn-3" class="btn btn-light">3</button>
+                </div>
+                <div class="col">
+                    <button type="button" id="btn-subtract" class="btn btn-operation">-</button>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col">
+                    <button type="button" id="btn-0" class="btn btn-light">0</button>
+                </div>
+                <div class="col">
+                    <button type="button" id="btn-clear" class="btn btn-clear">C</button>
+                </div>
+                <div class="col">
+                    <button type="button" id="btn-equals" class="btn btn-equals">=</button>
+                </div>
+                <div class="col">
+                    <button type="button" id="btn-add" class="btn btn-operation">+</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const display = document.getElementById('display');
+        let currentNumber = '0';
+        let operator = null;
+        let firstOperand = null;
+
+        function updateDisplay() {
+            display.value = currentNumber;
+        }
+
+        function inputDigit(digit) {
+            if (currentNumber === '0') {
+                currentNumber = digit;
+            } else {
+                currentNumber += digit;
+            }
+            updateDisplay();
+        }
+
+        function performOperation(nextOperator) {
+            const inputValue = parseFloat(currentNumber);
+
+            if (firstOperand === null) {
+                firstOperand = inputValue;
+            } else if (operator) {
+                const result = calculate(firstOperand, inputValue, operator);
+                currentNumber = String(result);
+                firstOperand = result;
+            }
+
+            operator = nextOperator;
+            currentNumber = '0';
+        }
+
+        function calculate(firstOperand, secondOperand, operator) {
+            if (operator === '+') {
+                return firstOperand + secondOperand;
+            } else if (operator === '-') {
+                return firstOperand - secondOperand;
+            } else if (operator === '*') {
+                return firstOperand * secondOperand;
+            } else if (operator === '/') {
+                return firstOperand / secondOperand;
+            }
+            return secondOperand;
+        }
+
+        function clearCalculator() {
+            currentNumber = '0';
+            operator = null;
+            firstOperand = null;
+            updateDisplay();
+        }
+
+        document.getElementById('btn-0').addEventListener('click', () => inputDigit('0'));
+        document.getElementById('btn-1').addEventListener('click', () => inputDigit('1'));
+        document.getElementById('btn-2').addEventListener('click', () => inputDigit('2'));
+        document.getElementById('btn-3').addEventListener('click', () => inputDigit('3'));
+        document.getElementById('btn-4').addEventListener('click', () => inputDigit('4'));
+        document.getElementById('btn-5').addEventListener('click', () => inputDigit('5'));
+        document.getElementById('btn-6').addEventListener('click', () => inputDigit('6'));
+        document.getElementById('btn-7').addEventListener('click', () => inputDigit('7'));
+        document.getElementById('btn-8').addEventListener('click', () => inputDigit('8'));
+        document.getElementById('btn-9').addEventListener('click', () => inputDigit('9'));
+
+        document.getElementById('btn-add').addEventListener('click', () => performOperation('+'));
+        document.getElementById('btn-subtract').addEventListener('click', () => performOperation('-'));
+        document.getElementById('btn-multiply').addEventListener('click', () => performOperation('*'));
+        document.getElementById('btn-divide').addEventListener('click', () => performOperation('/'));
+
+        document.getElementById('btn-equals').addEventListener('click', () => {
+            performOperation(null);
+            updateDisplay();
+            operator = null;
+            firstOperand = null;
+        });
+
+        document.getElementById('btn-clear').addEventListener('click', clearCalculator);
+
+        updateDisplay();
+    </script>
+</body>
+</html>
